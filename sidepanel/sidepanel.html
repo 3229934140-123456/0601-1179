@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电商客服AI助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">客服AI助手</span>
+      </div>
+      <div class="header-actions">
+        <select id="shopSelector" class="shop-selector">
+          <option value="default">默认店铺</option>
+        </select>
+        <button id="settingsBtn" class="icon-btn" title="设置">⚙️</button>
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="generate">
+        <span class="tab-icon">✨</span>
+        <span class="tab-label">AI生成</span>
+      </button>
+      <button class="tab-btn" data-tab="phrases">
+        <span class="tab-icon">📚</span>
+        <span class="tab-label">话术库</span>
+      </button>
+      <button class="tab-btn" data-tab="analysis">
+        <span class="tab-icon">📊</span>
+        <span class="tab-label">分析</span>
+      </button>
+      <button class="tab-btn" data-tab="quality">
+        <span class="tab-icon">✅</span>
+        <span class="tab-label">质检</span>
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <span class="tab-icon">📜</span>
+        <span class="tab-label">历史</span>
+      </button>
+    </nav>
+
+    <main class="tab-content">
+      <section class="tab-pane active" id="tab-generate">
+        <div class="conversation-summary">
+          <div class="section-title">
+            <span>对话要点</span>
+            <button id="refreshConversation" class="link-btn">刷新</button>
+          </div>
+          <div id="conversationSummary" class="summary-content">
+            <div class="empty-state">点击"刷新"读取当前对话</div>
+          </div>
+        </div>
+
+        <div class="scene-detector">
+          <div class="section-title">场景识别</div>
+          <div class="scene-tags">
+            <button class="scene-tag active" data-scene="pre-sales">售前咨询</button>
+            <button class="scene-tag" data-scene="after-sales">售后服务</button>
+            <button class="scene-tag" data-scene="return">退换货</button>
+          </div>
+        </div>
+
+        <div class="tone-selector">
+          <div class="section-title">语气风格</div>
+          <div class="tone-options">
+            <button class="tone-btn active" data-tone="friendly">😊 亲切</button>
+            <button class="tone-btn" data-tone="professional">💼 专业</button>
+            <button class="tone-btn" data-tone="concise">⚡ 简洁</button>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button id="generateReplyBtn" class="primary-btn full-width">
+            <span class="btn-icon">✨</span>
+            <span>生成回复</span>
+          </button>
+          <div class="action-row">
+            <button id="extractQuestionBtn" class="secondary-btn">提取客户问题</button>
+            <button id="polishBtn" class="secondary-btn">润色改写</button>
+          </div>
+          <div class="action-row">
+            <button id="promotionBtn" class="secondary-btn">推荐优惠</button>
+            <button id="returnGuideBtn" class="secondary-btn">退换货指引</button>
+          </div>
+        </div>
+
+        <div class="reply-output">
+          <div class="section-title">
+            <span>生成结果</span>
+            <div class="output-actions">
+              <button id="copyBtn" class="icon-btn-sm" title="复制">📋</button>
+              <button id="sendBtn" class="icon-btn-sm" title="发送">📤</button>
+              <button id="favoriteBtn" class="icon-btn-sm" title="收藏">⭐</button>
+            </div>
+          </div>
+          <textarea id="replyText" class="reply-textarea" placeholder="生成的回复将显示在这里..."></textarea>
+          <div class="reply-stats">
+            <span id="charCount">0 字</span>
+            <span id="replyHint"></span>
+          </div>
+        </div>
+
+        <div class="polish-section" id="polishSection" style="display:none;">
+          <div class="section-title">
+            <span>对比人工修改</span>
+            <button id="compareBtn" class="link-btn">开始对比</button>
+          </div>
+          <div class="compare-container">
+            <div class="compare-box">
+              <div class="compare-label">AI原版</div>
+              <div id="originalText" class="compare-text"></div>
+            </div>
+            <div class="compare-box">
+              <div class="compare-label">修改后</div>
+              <textarea id="modifiedText" class="compare-textarea" placeholder="在此输入修改后的内容..."></textarea>
+            </div>
+          </div>
+          <div id="compareResult" class="compare-result"></div>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="tab-phrases">
+        <div class="phrase-library">
+          <div class="phrase-search">
+            <input type="text" id="phraseSearch" class="search-input" placeholder="搜索话术...">
+          </div>
+          
+          <div class="phrase-categories" id="phraseCategories">
+          </div>
+
+          <div class="phrase-list" id="phraseList">
+          </div>
+
+          <div class="phrase-footer">
+            <button id="addPhraseBtn" class="secondary-btn full-width">+ 添加话术</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="tab-analysis">
+        <div class="analysis-panel">
+          <div class="section-title">订单识别</div>
+          <div class="order-card" id="orderCard">
+            <div class="empty-state-small">未检测到订单号</div>
+          </div>
+
+          <div class="section-title">情绪分析</div>
+          <div class="emotion-card" id="emotionCard">
+            <div class="emotion-display">
+              <span class="emotion-icon" id="emotionIcon">😐</span>
+              <div class="emotion-info">
+                <div class="emotion-label" id="emotionLabel">中性</div>
+                <div class="emotion-bar">
+                  <div class="emotion-fill" id="emotionFill" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="risk-indicator" id="riskIndicator">
+              <span class="risk-label">风险等级：</span>
+              <span class="risk-badge low" id="riskBadge">低</span>
+            </div>
+          </div>
+
+          <div class="section-title">客户问题提取</div>
+          <div class="questions-list" id="questionsList">
+            <div class="empty-state-small">暂无提取的问题</div>
+          </div>
+
+          <div class="section-title">商品参数</div>
+          <div class="product-params">
+            <div class="param-item">
+              <span class="param-label">商品名称</span>
+              <input type="text" id="productName" class="param-input" placeholder="输入商品名称">
+            </div>
+            <div class="param-item">
+              <span class="param-label">规格参数</span>
+              <textarea id="productParams" class="param-textarea" placeholder="输入商品规格参数..."></textarea>
+            </div>
+            <button id="insertProductBtn" class="secondary-btn">插入商品参数</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="tab-quality">
+        <div class="quality-panel">
+          <div class="qc-summary">
+            <div class="qc-stat">
+              <div class="qc-stat-value" id="todayChecks">0</div>
+              <div class="qc-stat-label">今日质检</div>
+            </div>
+            <div class="qc-stat">
+              <div class="qc-stat-value" id="passRate">0%</div>
+              <div class="qc-stat-label">通过率</div>
+            </div>
+            <div class="qc-stat">
+              <div class="qc-stat-value" id="highRiskCount">0</div>
+              <div class="qc-stat-label">高风险</div>
+            </div>
+          </div>
+
+          <div class="section-title">敏感词检测</div>
+          <div class="sensitive-check">
+            <textarea id="sensitiveInput" class="sensitive-textarea" placeholder="输入要检测的话术..."></textarea>
+            <button id="checkSensitiveBtn" class="primary-btn">检测敏感词</button>
+            <div id="sensitiveResult" class="sensitive-result"></div>
+          </div>
+
+          <div class="section-title">质检规则</div>
+          <div class="qc-rules" id="qcRules">
+            <label class="rule-item">
+              <input type="checkbox" checked data-rule="sensitiveWords">
+              <span>敏感承诺检测</span>
+            </label>
+            <label class="rule-item">
+              <input type="checkbox" checked data-rule="greeting">
+              <span>是否有问候语</span>
+            </label>
+            <label class="rule-item">
+              <input type="checkbox" checked data-rule="signature">
+              <span>是否有结束语</span>
+            </label>
+            <label class="rule-item">
+              <input type="checkbox" checked data-rule="responseTime">
+              <span>响应及时性</span>
+            </label>
+          </div>
+
+          <div class="section-title">
+            <span>质检记录</span>
+            <button id="exportQCBtn" class="link-btn">导出</button>
+          </div>
+          <div class="qc-records" id="qcRecords">
+            <div class="empty-state-small">暂无质检记录</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="tab-history">
+        <div class="history-panel">
+          <div class="history-stats">
+            <div class="stat-card">
+              <div class="stat-value" id="totalGenerated">0</div>
+              <div class="stat-label">总生成次数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="totalAdopted">0</div>
+              <div class="stat-label">采纳次数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="adoptionRate">0%</div>
+              <div class="stat-label">采纳率</div>
+            </div>
+          </div>
+
+          <div class="history-filter">
+            <select id="historyFilter" class="filter-select">
+              <option value="all">全部记录</option>
+              <option value="adopted">已采纳</option>
+              <option value="favorite">已收藏</option>
+            </select>
+          </div>
+
+          <div class="history-list" id="historyList">
+            <div class="empty-state">暂无历史记录</div>
+          </div>
+
+          <div class="history-footer">
+            <button id="clearHistoryBtn" class="danger-btn">清空历史记录</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="settings-modal" id="settingsModal" style="display:none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>快捷设置</h3>
+        <button class="modal-close" id="closeSettings">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label">API 配置</label>
+          <input type="password" id="apiKeyInput" class="setting-input" placeholder="输入 API Key">
+          <select id="modelSelect" class="setting-select">
+            <option value="gpt-4">GPT-4</option>
+            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+            <option value="claude-3">Claude 3</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">默认语气</label>
+          <select id="defaultToneSelect" class="setting-select">
+            <option value="friendly">亲切</option>
+            <option value="professional">专业</option>
+            <option value="concise">简洁</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="autoDetectScene"> 自动识别场景
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="showEmotionTip"> 显示情绪提示
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <input type="checkbox" id="enableQualityCheck"> 启用质检功能
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">敏感词列表（逗号分隔）</label>
+          <textarea id="sensitiveWordsInput" class="setting-textarea" placeholder="保证, 绝对, 一定, 100%, 最, 第一"></textarea>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">店铺管理</label>
+          <div class="shop-list" id="shopList">
+          </div>
+          <button id="addShopBtn" class="secondary-btn-sm">+ 添加店铺</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveSettingsBtn" class="primary-btn">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

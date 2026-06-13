@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bgGrad)"/>
+  <g transform="translate(34, 30)">
+    <ellipse cx="30" cy="32" rx="24" ry="22" fill="#ffffff" opacity="0.95"/>
+    <ellipse cx="22" cy="26" rx="5" ry="6" fill="#667eea"/>
+    <ellipse cx="38" cy="26" rx="5" ry="6" fill="#667eea"/>
+    <path d="M 18 38 Q 30 46 42 38" stroke="#667eea" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 6 44 L 2 56 L 14 52 Z" fill="#ffffff" opacity="0.95"/>
+    <path d="M 54 44 L 58 56 L 46 52 Z" fill="#ffffff" opacity="0.95"/>
+  </g>
+  <text x="64" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">AI助手</text>
+</svg>

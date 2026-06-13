@@ -1,0 +1,44 @@
+.ec-cs-ai-assistant-float-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  font-size: 24px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ec-cs-ai-assistant-float-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+}
+
+.ec-cs-ai-assistant-tooltip {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.ec-cs-ai-assistant-float-btn:hover .ec-cs-ai-assistant-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
